@@ -1,8 +1,8 @@
 
 
 
-#ifndef H4X_PARAM_H
-#define H4X_PARAM_H
+#ifndef X4AGE_PARAM_H
+#define X4AGE_PARAM_H
 
 #define NPROC       16
 #define NOFILE      16

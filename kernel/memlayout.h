@@ -1,8 +1,8 @@
 
 
 
-#ifndef H4X_MEMLAYOUT_H
-#define H4X_MEMLAYOUT_H
+#ifndef X4AGE_MEMLAYOUT_H
+#define X4AGE_MEMLAYOUT_H
 
 #define UART0       0x10000000UL
 #define QEMU_TEST   0x00100000UL

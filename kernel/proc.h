@@ -1,8 +1,8 @@
 
 
 
-#ifndef H4X_PROC_H
-#define H4X_PROC_H
+#ifndef X4AGE_PROC_H
+#define X4AGE_PROC_H
 
 #include "types.h"
 #include "param.h"

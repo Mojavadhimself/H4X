@@ -48,7 +48,7 @@ void kprintf(const char *fmt, ...) {
 }
 
 void panic(const char *msg) {
-  kprintf("\nH4X panic: %s\n", msg);
+  kprintf("\nX4AGE panic: %s\n", msg);
   intr_off();
   for (;;) asm volatile("wfi");
 }

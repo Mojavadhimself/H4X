@@ -7,7 +7,7 @@ BLOCK = 1024
 def main(path: str) -> None:
     image = bytearray(BLOCK * 32)
     struct.pack_into("<IIII", image, 0, MAGIC, BLOCK, 32, 1)
-    payload = b"H4X filesystem image\n"
+    payload = b"X4AGE filesystem image\n"
     image[BLOCK:BLOCK + len(payload)] = payload
     with open(path, "wb") as f:
         f.write(image)

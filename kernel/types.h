@@ -2,8 +2,8 @@
 
 
 
-#ifndef H4X_TYPES_H
-#define H4X_TYPES_H
+#ifndef X4AGE_TYPES_H
+#define X4AGE_TYPES_H
 
 typedef unsigned char      uint8;
 typedef unsigned short     uint16;

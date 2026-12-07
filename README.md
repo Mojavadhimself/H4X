@@ -1,6 +1,6 @@
-# H4X
+# X4AGE
 
-H4X is a small educational operating system for the RISC-V architecture. It
+X4AGE is a small educational operating system for the RISC-V architecture. It
 is designed to make the path from machine startup to an interactive user
 program easy to read, build, and extend.
 
@@ -9,7 +9,7 @@ an in-memory file system, process management, timers, traps, and a complete
 system-call path. The implementation favors clear control flow and useful
 extension points over production-level hardware support.
 
-## What H4X demonstrates
+## What X4AGE demonstrates
 
 - Direct boot on the QEMU `virt` machine
 - RISC-V supervisor-mode startup and user-mode programs
@@ -20,10 +20,10 @@ extension points over production-level hardware support.
 - Kernel allocation and a deliberately simple virtual-memory layer
 - In-memory files, directories, inodes, file descriptors, and pipes
 - An interactive shell with built-in commands
-- Nested shells created through the H4X process interface
+- Nested shells created through the X4AGE process interface
 - Automatic native or container-based builds
 
-H4X is intentionally small. Several low-level parts are teaching baselines
+X4AGE is intentionally small. Several low-level parts are teaching baselines
 rather than complete replacements for a mature operating system. Those
 boundaries are kept visible in the source so they can become practical
 assignments or experiments.
@@ -102,8 +102,8 @@ qemu-system-riscv64 --version
 Clone and run the project:
 
 ```bash
-git clone https://github.com/H4X-OS/H4X.git
-cd H4X
+git clone https://github.com/X4AGE-OS/X4AGE.git
+cd X4AGE
 make
 make qemu
 ```
@@ -122,22 +122,22 @@ newgrp docker
 docker run --rm hello-world
 ```
 
-Clone H4X and run the complete build inside the image:
+Clone X4AGE and run the complete build inside the image:
 
 ```bash
-git clone https://github.com/H4X-OS/H4X.git
-cd H4X
-docker build -t h4x:local .
+git clone https://github.com/X4AGE-OS/X4AGE.git
+cd X4AGE
+docker build -t x4age:local .
 docker run --rm -it \
-  -v "$PWD:/opt/h4x" \
-  -w /opt/h4x \
-  h4x:local make qemu
+  -v "$PWD:/opt/x4age" \
+  -w /opt/x4age \
+  x4age:local make qemu
 ```
 
 The image installs the cross compiler, binutils, QEMU, Make, and Python from
 its `Dockerfile`. The project directory is mounted into the container, so the
 generated `build/` directory is visible on the host. The `-it` flags are
-required for the interactive H4X shell.
+required for the interactive X4AGE shell.
 
 After the one-time Docker setup, you can also install `make` and `python3` on
 the host and use the automatic project entry point:
@@ -185,7 +185,7 @@ To remove generated output:
 make clean
 ```
 
-## Run H4X
+## Run X4AGE
 
 Start QEMU with the interactive shell:
 
@@ -194,8 +194,8 @@ make qemu
 ```
 
 QEMU runs without a graphical window and connects its serial console to the
-current terminal. Type commands at the `H4X` prompt. The root shell can be
-closed with `exit`; H4X then performs a clean QEMU shutdown instead of leaving
+current terminal. Type commands at the `X4AGE` prompt. The root shell can be
+closed with `exit`; X4AGE then performs a clean QEMU shutdown instead of leaving
 the terminal attached to a halted guest.
 
 When a native toolchain or QEMU is unavailable, `make qemu` automatically
@@ -283,5 +283,5 @@ make qemu-smoke
 make test
 ```
 
-The source tree is the authoritative H4X implementation. Build products are
+The source tree is the authoritative X4AGE implementation. Build products are
 reproducible and are created locally when needed.

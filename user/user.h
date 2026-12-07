@@ -1,8 +1,8 @@
 
 
 
-#ifndef H4X_USER_H
-#define H4X_USER_H
+#ifndef X4AGE_USER_H
+#define X4AGE_USER_H
 
 #include "../kernel/types.h"
 #include "../kernel/param.h"

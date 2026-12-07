@@ -1,8 +1,8 @@
 
 
 
-#ifndef H4X_SYSCALL_H
-#define H4X_SYSCALL_H
+#ifndef X4AGE_SYSCALL_H
+#define X4AGE_SYSCALL_H
 
 #define SYS_fork      1
 #define SYS_exit      2

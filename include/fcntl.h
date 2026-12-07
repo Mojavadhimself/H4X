@@ -1,6 +1,6 @@
 
-#ifndef H4X_FCNTL_H
-#define H4X_FCNTL_H
+#ifndef X4AGE_FCNTL_H
+#define X4AGE_FCNTL_H
 #define O_RDONLY  0x000
 #define O_WRONLY  0x001
 #define O_RDWR    0x002

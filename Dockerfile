@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     qemu-system-misc && \
     rm -rf /var/lib/apt/lists/*
 
-WORKDIR /opt/h4x
-COPY . /opt/h4x
+WORKDIR /opt/x4age
+COPY . /opt/x4age
 
 CMD ["make"]

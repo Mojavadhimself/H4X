@@ -1,4 +1,4 @@
-/* H4X kernel/kernel.ld - linker layout for QEMU virt direct boot. */
+/* X4AGE kernel/kernel.ld - linker layout for QEMU virt direct boot. */
 OUTPUT_ARCH(riscv)
 ENTRY(_entry)
 

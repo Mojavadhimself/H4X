@@ -1,6 +1,6 @@
 
-#ifndef H4X_ELF_H
-#define H4X_ELF_H
+#ifndef X4AGE_ELF_H
+#define X4AGE_ELF_H
 struct elfhdr {
   unsigned long magic;
   unsigned char ident[12];

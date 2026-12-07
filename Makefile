@@ -8,13 +8,13 @@ CC := $(CROSS)gcc
 LD := $(CROSS)ld
 OBJCOPY := $(CROSS)objcopy
 QEMU ?= qemu-system-riscv64
-IMAGE ?= h4x:local
+IMAGE ?= x4age:local
 PROJECT_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
 
 
 
-H4X_IN_CONTAINER ?= 0
+X4AGE_IN_CONTAINER ?= 0
 CONTAINER_ENGINE ?= $(shell command -v podman 2>/dev/null || \
                       command -v docker 2>/dev/null || true)
 NATIVE_BUILD_TOOLS := $(shell \
@@ -25,7 +25,7 @@ NATIVE_BUILD_TOOLS := $(shell \
 NATIVE_TOOLS := $(shell \
   test "$(NATIVE_BUILD_TOOLS)" = 1 && \
   command -v $(QEMU) >/dev/null 2>&1 && echo 1 || echo 0)
-ifeq ($(H4X_IN_CONTAINER),1)
+ifeq ($(X4AGE_IN_CONTAINER),1)
 BUILD_BACKEND := native
 QEMU_BACKEND := native
 else ifeq ($(NATIVE_BUILD_TOOLS),1)
@@ -35,7 +35,7 @@ BUILD_BACKEND := container
 else
 BUILD_BACKEND := unavailable
 endif
-ifeq ($(H4X_IN_CONTAINER),1)
+ifeq ($(X4AGE_IN_CONTAINER),1)
 QEMU_BACKEND := native
 else ifeq ($(NATIVE_TOOLS),1)
 QEMU_BACKEND := native
@@ -68,12 +68,12 @@ OBJS := $(C_OBJS) $(S_OBJS)
 all-native: $(BUILD)/kernel.elf $(BUILD)/kernel.bin $(BUILD)/fs.img
 
 all-container:
-	@echo "[H4X] Native RISC-V build tools not found; using $(CONTAINER_ENGINE)"
+	@echo "[X4AGE] Native RISC-V build tools not found; using $(CONTAINER_ENGINE)"
 	$(CONTAINER_ENGINE) build -t $(IMAGE) $(PROJECT_DIR)
 	$(CONTAINER_ENGINE) run --rm -i \
-		-e H4X_IN_CONTAINER=1 \
-		-v "$(PROJECT_DIR):/opt/h4x:Z" \
-		-w /opt/h4x \
+		-e X4AGE_IN_CONTAINER=1 \
+		-v "$(PROJECT_DIR):/opt/x4age:Z" \
+		-w /opt/x4age \
 		$(IMAGE) make all-native
 
 $(BUILD)/kernel.elf: $(OBJS) kernel/kernel.ld
@@ -100,12 +100,12 @@ qemu-native: all
 		-nographic -monitor none -serial stdio
 
 qemu-container:
-	@echo "[H4X] Native RISC-V tools not found; using $(CONTAINER_ENGINE)"
+	@echo "[X4AGE] Native RISC-V tools not found; using $(CONTAINER_ENGINE)"
 	$(CONTAINER_ENGINE) build -t $(IMAGE) $(PROJECT_DIR)
 	$(CONTAINER_ENGINE) run --rm -it \
-		-e H4X_IN_CONTAINER=1 \
-		-v "$(PROJECT_DIR):/opt/h4x:Z" \
-		-w /opt/h4x \
+		-e X4AGE_IN_CONTAINER=1 \
+		-v "$(PROJECT_DIR):/opt/x4age:Z" \
+		-w /opt/x4age \
 		$(IMAGE) make qemu-native
 
 qemu-gdb: all
@@ -116,12 +116,12 @@ qemu-smoke-native: all
 	sh scripts/smoke-qemu.sh
 
 qemu-smoke-container:
-	@echo "[H4X] Native RISC-V tools not found; using $(CONTAINER_ENGINE)"
+	@echo "[X4AGE] Native RISC-V tools not found; using $(CONTAINER_ENGINE)"
 	$(CONTAINER_ENGINE) build -t $(IMAGE) $(PROJECT_DIR)
 	$(CONTAINER_ENGINE) run --rm -it \
-		-e H4X_IN_CONTAINER=1 \
-		-v "$(PROJECT_DIR):/opt/h4x:Z" \
-		-w /opt/h4x \
+		-e X4AGE_IN_CONTAINER=1 \
+		-v "$(PROJECT_DIR):/opt/x4age:Z" \
+		-w /opt/x4age \
 		$(IMAGE) make qemu-smoke-native
 
 ifeq ($(BUILD_BACKEND),native)
@@ -130,8 +130,8 @@ else ifeq ($(BUILD_BACKEND),container)
 all: all-container
 else
 all:
-	@echo "[H4X] Could not find the RISC-V build tools or Podman/Docker."
-	@echo "[H4X] Install a container engine, then run 'make' again."
+	@echo "[X4AGE] Could not find the RISC-V build tools or Podman/Docker."
+	@echo "[X4AGE] Install a container engine, then run 'make' again."
 	@exit 1
 endif
 
@@ -143,15 +143,15 @@ qemu: qemu-container
 qemu-smoke: qemu-smoke-container
 else
 qemu qemu-smoke:
-	@echo "[H4X] Could not find the RISC-V toolchain/QEMU or Podman/Docker."
-	@echo "[H4X] Install Podman/Docker, then run 'make qemu' again."
+	@echo "[X4AGE] Could not find the RISC-V toolchain/QEMU or Podman/Docker."
+	@echo "[X4AGE] Install Podman/Docker, then run 'make qemu' again."
 	@exit 1
 endif
 
 test: all
-	@echo "[H4X] build smoke test passed"
+	@echo "[X4AGE] build smoke test passed"
 	@command -v $(QEMU) >/dev/null 2>&1 || \
-		echo "[H4X] QEMU not installed; run 'make qemu' in Docker"
+		echo "[X4AGE] QEMU not installed; run 'make qemu' in Docker"
 	@sh scripts/check-assignments.sh
 
 clean:

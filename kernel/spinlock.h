@@ -1,8 +1,8 @@
 
 
 
-#ifndef H4X_SPINLOCK_H
-#define H4X_SPINLOCK_H
+#ifndef X4AGE_SPINLOCK_H
+#define X4AGE_SPINLOCK_H
 
 #include "types.h"
 

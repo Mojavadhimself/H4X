@@ -16,18 +16,18 @@ static int shell_pids[MAX_SHELL_LEVELS];
 static void prompt(void) {
   char cwd[MAX_PATH];
 
-  uprintf(H4X_PURPLE "+-- H4X OS " H4X_GRAY "(v0.1.0)\n");
+  uprintf(X4AGE_PURPLE "+-- X4AGE OS " X4AGE_GRAY "(v0.1.0)\n");
 
   if (pwd(cwd, sizeof(cwd)) >= 0) {
-    uprintf(H4X_PURPLE "|  " H4X_CYAN "user@h4x "
-            H4X_GRAY "[PID: %d] " H4X_GREEN "%s\n",
+    uprintf(X4AGE_PURPLE "|  " X4AGE_CYAN "user@x4age "
+            X4AGE_GRAY "[PID: %d] " X4AGE_GREEN "%s\n",
             getpid(), cwd);
   } else {
-    uprintf(H4X_PURPLE "|  " H4X_CYAN "user@h4x "
-            H4X_GRAY "[PID: %d]\n", getpid());
+    uprintf(X4AGE_PURPLE "|  " X4AGE_CYAN "user@x4age "
+            X4AGE_GRAY "[PID: %d]\n", getpid());
   }
 
-  uprintf(H4X_PURPLE "+-- > " H4X_RESET);
+  uprintf(X4AGE_PURPLE "+-- > " X4AGE_RESET);
 }
 
 
@@ -71,13 +71,13 @@ static int split(char *line, char **argv, int max) {
 static void help(void) {
   uputs("\n");
 
-  uputs(H4X_PURPLE "  X4AGE COMMAND REFERENCE\n");
-  uputs(H4X_GRAY "  -----------------------------------------------\n");
-  uputs(H4X_RESET);
+  uputs(X4AGE_PURPLE "  X4AGE COMMAND REFERENCE\n");
+  uputs(X4AGE_GRAY "  -----------------------------------------------\n");
+  uputs(X4AGE_RESET);
 
-  uputs(H4X_CYAN "  FILESYSTEM\n");
-  uputs(H4X_GRAY "  Manage files and directories\n");
-  uputs(H4X_RESET);
+  uputs(X4AGE_CYAN "  FILESYSTEM\n");
+  uputs(X4AGE_GRAY "  Manage files and directories\n");
+  uputs(X4AGE_RESET);
 
   uputs("    ls [PATH]       List directory contents\n");
   uputs("    cat FILE        Display file contents\n");
@@ -86,17 +86,17 @@ static void help(void) {
   uputs("    cd PATH         Change current directory\n");
   uputs("    pwd             Print current directory\n");
 
-  uputs("\n" H4X_CYAN "  PROCESS & TIME\n");
-  uputs(H4X_GRAY "  Monitor processes and system time\n");
-  uputs(H4X_RESET);
+  uputs("\n" X4AGE_CYAN "  PROCESS & TIME\n");
+  uputs(X4AGE_GRAY "  Monitor processes and system time\n");
+  uputs(X4AGE_RESET);
 
   uputs("    ps              List processes\n");
   uputs("    sleep TICKS     Pause execution\n");
   uputs("    uptime          Show elapsed timer ticks\n");
 
-  uputs("\n" H4X_CYAN "  SHELL\n");
-  uputs(H4X_GRAY "  Interact with the H4X command interpreter\n");
-  uputs(H4X_RESET);
+  uputs("\n" X4AGE_CYAN "  SHELL\n");
+  uputs(X4AGE_GRAY "  Interact with the X4AGE command interpreter\n");
+  uputs(X4AGE_RESET);
 
   uputs("    echo TEXT       Print text\n");
   uputs("    hello [NAME]    Run the C hello example\n");
@@ -107,8 +107,8 @@ static void help(void) {
   uputs("    help            Display this help page\n");
   uputs("    exit            Leave the current shell\n");
 
-  uputs("\n" H4X_PURPLE "  EXAMPLES\n");
-  uputs(H4X_RESET);
+  uputs("\n" X4AGE_PURPLE "  EXAMPLES\n");
+  uputs(X4AGE_RESET);
 
   uputs("    ls /\n");
   uputs("    cat /welcome\n");
@@ -117,9 +117,9 @@ static void help(void) {
   uputs("    cd ..\n");
 
   uputs("\n");
-  uputs(H4X_GRAY "  -----------------------------------------------\n");
-  uputs(H4X_PURPLE "  H4X OS " H4X_GRAY "| Use 'help' whenever you need assistance.\n");
-  uputs(H4X_RESET "\n");
+  uputs(X4AGE_GRAY "  -----------------------------------------------\n");
+  uputs(X4AGE_PURPLE "  X4AGE OS " X4AGE_GRAY "| Use 'help' whenever you need assistance.\n");
+  uputs(X4AGE_RESET "\n");
 }
 
 

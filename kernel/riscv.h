@@ -1,8 +1,8 @@
 
 
 
-#ifndef H4X_RISCV_H
-#define H4X_RISCV_H
+#ifndef X4AGE_RISCV_H
+#define X4AGE_RISCV_H
 
 #include "types.h"
 

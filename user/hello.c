@@ -7,6 +7,6 @@ int cmd_hello(char **argv, int argc) {
     uprintf("hello, %s\n", argv[1]);
     return 0;
   }
-  uputs("hello from a C program inside H4X\n");
+  uputs("hello from a C program inside X4AGE\n");
   return 0;
 }

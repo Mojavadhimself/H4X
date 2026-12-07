@@ -1,6 +1,6 @@
 
-#ifndef H4X_STAT_H
-#define H4X_STAT_H
+#ifndef X4AGE_STAT_H
+#define X4AGE_STAT_H
 struct stat {
   int dev;
   int inum;

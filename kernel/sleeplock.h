@@ -1,8 +1,8 @@
 
 
 
-#ifndef H4X_SLEEPLOCK_H
-#define H4X_SLEEPLOCK_H
+#ifndef X4AGE_SLEEPLOCK_H
+#define X4AGE_SLEEPLOCK_H
 
 #include "spinlock.h"
 

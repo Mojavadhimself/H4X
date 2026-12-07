@@ -2,7 +2,7 @@
 
 set -eu
 
-out="${TMPDIR:-/tmp}/h4x-smoke.$$.log"
+out="${TMPDIR:-/tmp}/x4age-smoke.$$.log"
 trap 'rm -f "$out"' EXIT INT TERM
 
 make >/dev/null
@@ -23,12 +23,12 @@ if [ "$rc" -ne 0 ]; then
   exit "$rc"
 fi
 
-grep -q "H4X user space online." "$out"
-grep -q "H4X shell help" "$out"
+grep -q "X4AGE user space online." "$out"
+grep -q "X4AGE shell help" "$out"
 grep -q "cat /welcome" "$out"
-grep -q "Welcome to H4X!" "$out"
-grep -q "hello from a C program inside H4X" "$out"
-grep -q "H4X\[1\]:/smoke\$ pwd" "$out"
+grep -q "Welcome to X4AGE!" "$out"
+grep -q "hello from a C program inside X4AGE" "$out"
+grep -q "X4AGE\[1\]:/smoke\$ pwd" "$out"
 grep -q "smoke-ok" "$out"
 grep -q "PID  STATE" "$out"
 grep -q "sleep: awake" "$out"
@@ -37,4 +37,4 @@ grep -q "Active shell levels: 3" "$out"
 grep -q "3    SLEEPING" "$out"
 grep -q "4    RUNNING" "$out"
 grep -q "Returned to shell level 1." "$out"
-printf '%s\n' "[H4X] QEMU smoke test passed"
+printf '%s\n' "[X4AGE] QEMU smoke test passed"

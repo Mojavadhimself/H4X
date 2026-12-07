@@ -1,8 +1,8 @@
 
 
 
-#ifndef H4X_FILE_H
-#define H4X_FILE_H
+#ifndef X4AGE_FILE_H
+#define X4AGE_FILE_H
 
 #include "types.h"
 

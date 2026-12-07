@@ -76,7 +76,7 @@ void kernel_main(void) {
   kprintf(WHITE "  Shell PID: " RESET "%d\n", myproc()->pid);
 
   kprintf("\n");
-  kprintf(CYAN "  Entering H4X user space...\n" RESET);
+  kprintf(CYAN "  Entering X4AGE user space...\n" RESET);
   kprintf("\n");
 
   enter_user(myproc()->tf);

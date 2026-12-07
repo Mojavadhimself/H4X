@@ -102,13 +102,13 @@ void fsinit(void) {
 void fs_seed(void) {
   int fd = fs_open("/", "/README", O_CREATE | O_RDWR);
   if (fd >= 0) {
-    const char *msg = "H4X educational operating system\nType 'help' in the shell.\n";
+    const char *msg = "X4AGE educational operating system\nType 'help' in the shell.\n";
     fs_write(fd, msg, (int)strlen(msg));
     fs_close(fd);
   }
   int welcome = fs_open("/", "/welcome", O_CREATE | O_RDWR);
   if (welcome >= 0) {
-    const char *msg = "Welcome to H4X!\n";
+    const char *msg = "Welcome to X4AGE!\n";
     fs_write(welcome, msg, (int)strlen(msg));
     fs_close(welcome);
   }

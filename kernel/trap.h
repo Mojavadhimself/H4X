@@ -1,8 +1,8 @@
 
 
 
-#ifndef H4X_TRAP_H
-#define H4X_TRAP_H
+#ifndef X4AGE_TRAP_H
+#define X4AGE_TRAP_H
 
 #include "types.h"
 
