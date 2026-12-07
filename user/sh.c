@@ -10,11 +10,26 @@ static int shell_level;
 static int shell_pid;
 static int shell_pids[MAX_SHELL_LEVELS];
 
+
 static void prompt(void) {
   char cwd[MAX_PATH];
-  if (pwd(cwd, sizeof(cwd)) < 0) uprintf("H4X[%d]$ ", shell_level);
-  else uprintf("H4X[%d]:%s$ ", shell_level, cwd);
+
+  uprintf("\033[38;5;141m+-- H4X OS \033[38;5;245m(v0.1.0)\n");
+
+  if (pwd(cwd, sizeof(cwd)) >= 0) {
+    uprintf("\033[38;5;141m|  \033[38;5;81muser@h4x "
+            "\033[38;5;245m[PID: %d] "
+            "\033[38;5;82m%s\n",
+            getpid(), cwd);
+  } else {
+    uprintf("\033[38;5;141m|  \033[38;5;81muser@h4x "
+            "\033[38;5;245m[PID: %d]\n",
+            getpid());
+  }
+
+  uprintf("\033[38;5;141m+-- \033[38;5;141m> \033[0m");
 }
+
 
 static int read_line(char *buf, int cap) {
   int n = 0;
