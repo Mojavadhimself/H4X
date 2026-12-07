@@ -38,10 +38,6 @@ static int read_line(char *buf, int cap) {
     int r = read(0, &c, 1);
     if (r <= 0) return -1;
 
-
-
-
-
     if (c == '\n' || c == '\r' || c == 4) {
       uputs("\n");
       break;
@@ -69,36 +65,58 @@ static int split(char *line, char **argv, int max) {
   return argc;
 }
 
+
 static void help(void) {
-  uputs("\nH4X shell help\n");
-  uputs("==============\n");
-  uputs("Files and directories:\n");
-  uputs("  ls [PATH]       list a directory\n");
-  uputs("  cat FILE        print a text file\n");
-  uputs("  mkdir PATH      create a directory\n");
-  uputs("  rm PATH         remove an empty file/directory\n");
-  uputs("  cd PATH         change directory\n");
-  uputs("  pwd             print the current directory\n");
-  uputs("\nProcesses and time:\n");
-  uputs("  ps              list processes\n");
-  uputs("  sleep TICKS     pause this shell for timer ticks\n");
-  uputs("  uptime          print elapsed timer ticks\n");
-  uputs("\nShell:\n");
-  uputs("  echo TEXT       print text\n");
-  uputs("  hello [NAME]    run the C hello example\n");
-  uputs("  welcome         show the /welcome text file\n");
-  uputs("  shell           open a nested shell\n");
-  uputs("  history         show active shell levels\n");
-  uputs("  fork-demo       demonstrate fork and wait\n");
-  uputs("  help            show this help\n");
-  uputs("  exit            leave the shell\n");
-  uputs("\nExamples:\n");
-  uputs("  ls /\n");
-  uputs("  cat /welcome\n");
-  uputs("  mkdir notes\n");
-  uputs("  cd notes\n");
-  uputs("  cd ..\n\n");
+  uputs("\n");
+  uputs("\033[38;5;141m");
+  uputs("  H4X COMMAND REFERENCE\n");
+  uputs("\033[38;5;245m");
+  uputs("  -----------------------------------------------\n");
+  uputs("\033[0m");
+
+  uputs("\033[38;5;81m  FILESYSTEM\n");
+  uputs("\033[38;5;245m  Manage files and directories\n");
+  uputs("\033[0m");
+  uputs("    ls [PATH]       List directory contents\n");
+  uputs("    cat FILE        Display file contents\n");
+  uputs("    mkdir PATH      Create a directory\n");
+  uputs("    rm PATH         Remove an empty file/directory\n");
+  uputs("    cd PATH         Change current directory\n");
+  uputs("    pwd             Print current directory\n");
+
+  uputs("\n\033[38;5;81m  PROCESS & TIME\n");
+  uputs("\033[38;5;245m  Monitor processes and system time\n");
+  uputs("\033[0m");
+  uputs("    ps              List processes\n");
+  uputs("    sleep TICKS     Pause execution\n");
+  uputs("    uptime          Show elapsed timer ticks\n");
+
+  uputs("\n\033[38;5;81m  SHELL\n");
+  uputs("\033[38;5;245m  Interact with the H4X command interpreter\n");
+  uputs("\033[0m");
+  uputs("    echo TEXT       Print text\n");
+  uputs("    hello [NAME]    Run the C hello example\n");
+  uputs("    welcome         Display the welcome message\n");
+  uputs("    shell           Open a nested shell\n");
+  uputs("    history         Show active shell levels\n");
+  uputs("    fork-demo       Demonstrate fork and wait\n");
+  uputs("    help            Display this help page\n");
+  uputs("    exit            Leave the current shell\n");
+
+  uputs("\n\033[38;5;141m  EXAMPLES\n");
+  uputs("\033[0m");
+  uputs("    ls /\n");
+  uputs("    cat /welcome\n");
+  uputs("    mkdir notes\n");
+  uputs("    cd notes\n");
+  uputs("    cd ..\n");
+
+  uputs("\033[38;5;245m");
+  uputs("  -----------------------------------------------\n");
+  uputs("\033[38;5;141m  H4X OS \033[38;5;245m| Use 'help' whenever you need assistance.\n");
+  uputs("\033[0m\n");
 }
+
 
 static void history(void) {
   uprintf("Active shell levels: %d\n", shell_layers);
