@@ -14,32 +14,31 @@ static void boot_ok(const char *name) {
   kprintf(PURPLE "  [ " GREEN "OK" PURPLE " ] " RESET "%s\n", name);
 }
 
+static void boot_logo(void) {
+  kprintf("\n");
+  kprintf(PURPLE "  *   *  *   *   ***   *   *  *****  *****\n");
+  kprintf(PURPLE "  *   *  *   *  *   *  *   *  *      *\n");
+  kprintf(PURPLE "   * *   *   *  *   *  *   *  *      *\n");
+  kprintf(PURPLE "    *    *****  *****  *****  ****   ****\n");
+  kprintf(CYAN   "   * *       *      *      *  *      *\n");
+  kprintf(CYAN   "  *   *      *      *      *  *      *\n");
+  kprintf(CYAN   "  *   *      *      *      *  *****  *****\n");
+  kprintf(RESET "\n");
+}
+
 void kernel_main(void) {
   consoleinit();
 
   kprintf("\033[2J\033[H");
 
+  boot_logo();
 
-  
-  // X4AGE Logo
-  kprintf("\n");
+  kprintf(CYAN "              X 4 A G E OPERATING SYSTEM\n");
+  kprintf(GRAY "               X FOR AMIRKABIR GENERATIONAL EDUCATION\n");
+  kprintf(GRAY "               Version 0.2.0 | RISC-V 64-bit\n\n");
 
-  kprintf(PURPLE "  **   **   ****    *****   ******  *******\n");
-  kprintf(PURPLE "   ** **   **  **  **   **  **      **\n");
-  kprintf(PURPLE "    ***    ******  *******  ** ***  *****\n");
-  kprintf(CYAN   "   ** **       **  **   **  **  **  **\n");
-  kprintf(CYAN   "  **   **      **  **   **  ******  *******\n");
-
-  kprintf(RESET "\n");
-
-
-  kprintf(CYAN "           X 4 A G E   O S\n");
-  kprintf(GRAY "  X FOR AMIRKABIR GENERATIONAL EDUCATION  \n");
-  kprintf(GRAY "      Version 0.1.0 - RISC-V 64-bit\n");
-  kprintf("\n");
-
-  kprintf(PURPLE "  Initializing system...\n");
-  kprintf(GRAY "  --------------------------------\n" RESET);
+  kprintf(PURPLE "  SYSTEM INITIALIZATION\n");
+  kprintf(GRAY "  ----------------------------------------\n" RESET);
 
   kinit();
   boot_ok("Physical memory allocator");
@@ -68,15 +67,15 @@ void kernel_main(void) {
   trapinit();
   boot_ok("Trap handler");
 
-  kprintf(GRAY "  --------------------------------\n" RESET);
+  kprintf(GRAY "  ----------------------------------------\n" RESET);
   kprintf(GREEN "  SYSTEM INITIALIZED SUCCESSFULLY\n" RESET);
-  kprintf("\n");
 
+  kprintf("\n");
   kprintf(WHITE "  Init PID:  " RESET "%d\n", 1);
   kprintf(WHITE "  Shell PID: " RESET "%d\n", myproc()->pid);
 
   kprintf("\n");
-  kprintf(CYAN "  Entering H4X user space...\n" RESET);
+  kprintf(CYAN "  Entering X4AGE user space...\n" RESET);
   kprintf("\n");
 
   enter_user(myproc()->tf);

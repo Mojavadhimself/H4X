@@ -1,71 +1,88 @@
 
-
-
 #include "user.h"
 #include "theme.h"
 
 static const char *state_name(int s) {
   switch (s) {
-    case P_UNUSED: return "UNUSED";
-    case P_USED: return "USED";
+    case P_UNUSED:   return "UNUSED";
+    case P_USED:     return "USED";
     case P_SLEEPING: return "SLEEPING";
     case P_RUNNABLE: return "RUNNABLE";
-    case P_RUNNING: return "RUNNING";
-    case P_ZOMBIE: return "ZOMBIE";
+    case P_RUNNING:  return "RUNNING";
+    case P_ZOMBIE:   return "ZOMBIE";
   }
-  return "?";
+
+  return "UNKNOWN";
 }
 
+static const char *state_color(int s) {
+  switch (s) {
+    case P_RUNNING:  return X4AGE_GREEN;
+    case P_SLEEPING: return X4AGE_YELLOW;
+    case P_ZOMBIE:   return X4AGE_PURPLE;
+    case P_UNUSED:   return X4AGE_GRAY;
+    default:         return X4AGE_CYAN;
+  }
+}
 
+static void print_number_field(int value, int width) {
+  int digits = 1;
+  int n = value;
+
+  if (n < 0) {
+    digits++;
+    n = -n;
+  }
+
+  while (n >= 10) {
+    n /= 10;
+    digits++;
+  }
+
+  uputint(value);
+
+  for (int i = digits; i < width; i++)
+    uputs(" ");
+}
+
+static void print_text_field(const char *value, int width) {
+  int n = ustrlen(value);
+
+  uputs(value);
+
+  for (int i = n; i < width; i++)
+    uputs(" ");
+}
 
 int cmd_ps(void) {
   struct uproc rows[NPROC];
   int n = ps(rows, NPROC);
 
   if (n < 0) {
-    uputs(H4X_RED "  [ERROR] ps syscall failed" H4X_RESET "\n");
+    uputs(X4AGE_RED "  [ERROR] Process query failed\n" X4AGE_RESET);
     return -1;
   }
 
   uputs("\n");
-  uputs(H4X_PURPLE "  X4AGE PROCESS MONITOR\n");
-  uputs(H4X_GRAY "  --------------------------------------------------\n");
-  uputs(H4X_RESET);
-
-  uputs(H4X_CYAN "  PID    PPID   STATE       NAME\n");
-  uputs(H4X_GRAY "  --------------------------------------------------\n");
-  uputs(H4X_RESET);
+  uputs(X4AGE_PURPLE "  X4AGE PROCESS MONITOR\n");
+  uputs(X4AGE_GRAY "  -----------------------------------------------\n");
+  uputs(X4AGE_CYAN "  PID    PPID   STATE       NAME\n");
+  uputs(X4AGE_GRAY "  -----------------------------------------------\n");
 
   for (int i = 0; i < n; i++) {
-    const char *color = H4X_RESET;
+    print_number_field(rows[i].pid, 7);
+    print_number_field(rows[i].parent_pid, 7);
 
-    switch (rows[i].state) {
-      case P_RUNNING:
-        color = H4X_GREEN;
-        break;
-      case P_SLEEPING:
-        color = H4X_YELLOW;
-        break;
-      case P_ZOMBIE:
-        color = H4X_PURPLE;
-        break;
-      case P_UNUSED:
-        color = H4X_GRAY;
-        break;
-      default:
-        color = H4X_CYAN;
-        break;
-    }
+    uputs(state_color(rows[i].state));
+    print_text_field(state_name(rows[i].state), 12);
+    uputs(X4AGE_RESET);
 
-    uprintf("  %-6d %-6d ", rows[i].pid, rows[i].parent_pid);
-    uprintf("%s%-11s" H4X_RESET " ", color, state_name(rows[i].state));
     uprintf("%s\n", rows[i].name);
   }
 
-  uputs(H4X_GRAY "  --------------------------------------------------\n");
-  uprintf(H4X_PURPLE "  Total processes: %d\n" H4X_RESET "\n", n);
+  uputs(X4AGE_GRAY "  -----------------------------------------------\n");
+  uprintf(X4AGE_PURPLE "  Total processes: %d\n" X4AGE_RESET, n);
+  uputs("\n");
 
   return 0;
 }
-
-

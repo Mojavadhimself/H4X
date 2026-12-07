@@ -56,5 +56,8 @@ int cmd_echo(char **argv, int argc);
 int cmd_hello(char **argv, int argc);
 int cmd_rm(const char *path);
 int cmd_ps(void);
+int cmd_neofetch(void);
+int cmd_tree(const char *path);
+void cmd_welcome(void);
 
 #endif

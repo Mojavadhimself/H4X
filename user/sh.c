@@ -13,22 +13,27 @@ static int shell_pids[MAX_SHELL_LEVELS];
 
 
 
+
 static void prompt(void) {
   char cwd[MAX_PATH];
 
-  uprintf(H4X_PURPLE "+-- H4X OS " H4X_GRAY "(v0.1.0)\n");
+  uputs(X4AGE_PURPLE "+-- X4AGE OS ");
+  uprintf(X4AGE_GRAY "(v%s)\n", X4AGE_VERSION);
 
   if (pwd(cwd, sizeof(cwd)) >= 0) {
-    uprintf(H4X_PURPLE "|  " H4X_CYAN "user@h4x "
-            H4X_GRAY "[PID: %d] " H4X_GREEN "%s\n",
+    uprintf(X4AGE_PURPLE "|  " X4AGE_CYAN "user@x4age "
+            X4AGE_GRAY "[PID: %d] "
+            X4AGE_GREEN "%s\n",
             getpid(), cwd);
   } else {
-    uprintf(H4X_PURPLE "|  " H4X_CYAN "user@h4x "
-            H4X_GRAY "[PID: %d]\n", getpid());
+    uprintf(X4AGE_PURPLE "|  " X4AGE_CYAN "user@x4age "
+            X4AGE_GRAY "[PID: %d]\n",
+            getpid());
   }
 
-  uprintf(H4X_PURPLE "+-- > " H4X_RESET);
+  uputs(X4AGE_PURPLE "+-- > " X4AGE_RESET);
 }
+
 
 
 
@@ -68,59 +73,55 @@ static int split(char *line, char **argv, int max) {
 
 
 
+
 static void help(void) {
   uputs("\n");
 
-  uputs(H4X_PURPLE "  X4AGE COMMAND REFERENCE\n");
-  uputs(H4X_GRAY "  -----------------------------------------------\n");
-  uputs(H4X_RESET);
+  uputs(X4AGE_PURPLE "  X4AGE COMMAND CENTER\n");
+  uputs(X4AGE_GRAY "  -----------------------------------------------\n");
 
-  uputs(H4X_CYAN "  FILESYSTEM\n");
-  uputs(H4X_GRAY "  Manage files and directories\n");
-  uputs(H4X_RESET);
-
+  uputs(X4AGE_CYAN "\n  FILESYSTEM\n");
+  uputs(X4AGE_RESET);
   uputs("    ls [PATH]       List directory contents\n");
+  uputs("    tree [PATH]     Display directory tree\n");
   uputs("    cat FILE        Display file contents\n");
   uputs("    mkdir PATH      Create a directory\n");
   uputs("    rm PATH         Remove an empty file/directory\n");
   uputs("    cd PATH         Change current directory\n");
   uputs("    pwd             Print current directory\n");
 
-  uputs("\n" H4X_CYAN "  PROCESS & TIME\n");
-  uputs(H4X_GRAY "  Monitor processes and system time\n");
-  uputs(H4X_RESET);
-
-  uputs("    ps              List processes\n");
-  uputs("    sleep TICKS     Pause execution\n");
+  uputs(X4AGE_CYAN "\n  SYSTEM INFORMATION\n");
+  uputs(X4AGE_RESET);
+  uputs("    neofetch        Display system information\n");
+  uputs("    ps              Process monitor\n");
   uputs("    uptime          Show elapsed timer ticks\n");
+  uputs("    version         Show OS version\n");
 
-  uputs("\n" H4X_CYAN "  SHELL\n");
-  uputs(H4X_GRAY "  Interact with the H4X command interpreter\n");
-  uputs(H4X_RESET);
-
+  uputs(X4AGE_CYAN "\n  SHELL\n");
+  uputs(X4AGE_RESET);
+  uputs("    clear           Clear terminal screen\n");
   uputs("    echo TEXT       Print text\n");
   uputs("    hello [NAME]    Run the C hello example\n");
-  uputs("    welcome         Display the welcome message\n");
+  uputs("    welcome         Display welcome screen\n");
   uputs("    shell           Open a nested shell\n");
   uputs("    history         Show active shell levels\n");
   uputs("    fork-demo       Demonstrate fork and wait\n");
   uputs("    help            Display this help page\n");
   uputs("    exit            Leave the current shell\n");
 
-  uputs("\n" H4X_PURPLE "  EXAMPLES\n");
-  uputs(H4X_RESET);
-
-  uputs("    ls /\n");
-  uputs("    cat /welcome\n");
-  uputs("    mkdir notes\n");
-  uputs("    cd notes\n");
+  uputs(X4AGE_PURPLE "\n  EXAMPLES\n");
+  uputs(X4AGE_RESET);
+  uputs("    neofetch\n");
+  uputs("    tree /\n");
+  uputs("    ps\n");
   uputs("    cd ..\n");
+  uputs("    ls /\n");
 
-  uputs("\n");
-  uputs(H4X_GRAY "  -----------------------------------------------\n");
-  uputs(H4X_PURPLE "  H4X OS " H4X_GRAY "| Use 'help' whenever you need assistance.\n");
-  uputs(H4X_RESET "\n");
+  uputs(X4AGE_GRAY "\n  -----------------------------------------------\n");
+  uputs(X4AGE_PURPLE "  X4AGE OS " X4AGE_GRAY "| Explore. Learn. Build.\n");
+  uputs(X4AGE_RESET "\n");
 }
+
 
 
 
@@ -203,6 +204,18 @@ void sh_main(void) {
     int argc = split(line, argv, MAX_ARGS);
     if (argc == 0) continue;
     if (!ustrcmp(argv[0], "help")) help();
+    else if (!ustrcmp(argv[0], "clear")) {
+      uputs(X4AGE_CLEAR);
+    } else if (!ustrcmp(argv[0], "version")) {
+      uprintf("\n%s v%s\n", X4AGE_NAME, X4AGE_VERSION);
+      uprintf("%s\n\n", X4AGE_TAGLINE);
+    } else if (!ustrcmp(argv[0], "neofetch")) {
+      cmd_neofetch();
+    } else if (!ustrcmp(argv[0], "tree")) {
+      cmd_tree(argc > 1 ? argv[1] : ".");
+    } else if (!ustrcmp(argv[0], "welcome")) {
+      cmd_welcome();
+    }
     else if (!ustrcmp(argv[0], "exit")) return;
     else if (!ustrcmp(argv[0], "cd") || !ustrcmp(argv[0], "cd..")) {
       const char *target = !ustrcmp(argv[0], "cd..") ? ".." : (argc > 1 ? argv[1] : "/");
