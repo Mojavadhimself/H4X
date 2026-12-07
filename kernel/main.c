@@ -19,18 +19,23 @@ void kernel_main(void) {
 
   kprintf("\033[2J\033[H");
 
-  // H4X Logo
+
+  
+  // X4AGE Logo
   kprintf("\n");
-  kprintf(PURPLE "  H   H  4444  X   X\n");
-  kprintf(PURPLE "  H   H  4  4   X X\n");
-  kprintf(PURPLE "  HHHHH  4444    X\n");
-  kprintf(PURPLE "  H   H     4   X X\n");
-  kprintf(PURPLE "  H   H     4  X   X\n");
+
+  kprintf(PURPLE "  **   **   ****    *****   ******  *******\n");
+  kprintf(PURPLE "   ** **   **  **  **   **  **      **\n");
+  kprintf(PURPLE "    ***    ******  *******  ** ***  *****\n");
+  kprintf(CYAN   "   ** **       **  **   **  **  **  **\n");
+  kprintf(CYAN   "  **   **      **  **   **  ******  *******\n");
+
   kprintf(RESET "\n");
 
-  kprintf(CYAN "  H4X Operating System\n");
-  kprintf(GRAY "  Horizon  |  Explore  |  Build\n");
-  kprintf(GRAY "  Version 0.1.0 - RISC-V 64-bit\n");
+
+  kprintf(CYAN "           X 4 A G E   O S\n");
+  kprintf(GRAY "  X FOR AMIRKABIR GENERATIONAL EDUCATION  \n");
+  kprintf(GRAY "      Version 0.1.0 - RISC-V 64-bit\n");
   kprintf("\n");
 
   kprintf(PURPLE "  Initializing system...\n");

@@ -2,6 +2,7 @@
 
 
 #include "user.h"
+#include "theme.h"
 
 #define MAX_SHELL_LEVELS 8
 
@@ -11,24 +12,24 @@ static int shell_pid;
 static int shell_pids[MAX_SHELL_LEVELS];
 
 
+
 static void prompt(void) {
   char cwd[MAX_PATH];
 
-  uprintf("\033[38;5;141m+-- H4X OS \033[38;5;245m(v0.1.0)\n");
+  uprintf(H4X_PURPLE "+-- H4X OS " H4X_GRAY "(v0.1.0)\n");
 
   if (pwd(cwd, sizeof(cwd)) >= 0) {
-    uprintf("\033[38;5;141m|  \033[38;5;81muser@h4x "
-            "\033[38;5;245m[PID: %d] "
-            "\033[38;5;82m%s\n",
+    uprintf(H4X_PURPLE "|  " H4X_CYAN "user@h4x "
+            H4X_GRAY "[PID: %d] " H4X_GREEN "%s\n",
             getpid(), cwd);
   } else {
-    uprintf("\033[38;5;141m|  \033[38;5;81muser@h4x "
-            "\033[38;5;245m[PID: %d]\n",
-            getpid());
+    uprintf(H4X_PURPLE "|  " H4X_CYAN "user@h4x "
+            H4X_GRAY "[PID: %d]\n", getpid());
   }
 
-  uprintf("\033[38;5;141m+-- \033[38;5;141m> \033[0m");
+  uprintf(H4X_PURPLE "+-- > " H4X_RESET);
 }
+
 
 
 static int read_line(char *buf, int cap) {
@@ -66,17 +67,18 @@ static int split(char *line, char **argv, int max) {
 }
 
 
+
 static void help(void) {
   uputs("\n");
-  uputs("\033[38;5;141m");
-  uputs("  H4X COMMAND REFERENCE\n");
-  uputs("\033[38;5;245m");
-  uputs("  -----------------------------------------------\n");
-  uputs("\033[0m");
 
-  uputs("\033[38;5;81m  FILESYSTEM\n");
-  uputs("\033[38;5;245m  Manage files and directories\n");
-  uputs("\033[0m");
+  uputs(H4X_PURPLE "  X4AGE COMMAND REFERENCE\n");
+  uputs(H4X_GRAY "  -----------------------------------------------\n");
+  uputs(H4X_RESET);
+
+  uputs(H4X_CYAN "  FILESYSTEM\n");
+  uputs(H4X_GRAY "  Manage files and directories\n");
+  uputs(H4X_RESET);
+
   uputs("    ls [PATH]       List directory contents\n");
   uputs("    cat FILE        Display file contents\n");
   uputs("    mkdir PATH      Create a directory\n");
@@ -84,16 +86,18 @@ static void help(void) {
   uputs("    cd PATH         Change current directory\n");
   uputs("    pwd             Print current directory\n");
 
-  uputs("\n\033[38;5;81m  PROCESS & TIME\n");
-  uputs("\033[38;5;245m  Monitor processes and system time\n");
-  uputs("\033[0m");
+  uputs("\n" H4X_CYAN "  PROCESS & TIME\n");
+  uputs(H4X_GRAY "  Monitor processes and system time\n");
+  uputs(H4X_RESET);
+
   uputs("    ps              List processes\n");
   uputs("    sleep TICKS     Pause execution\n");
   uputs("    uptime          Show elapsed timer ticks\n");
 
-  uputs("\n\033[38;5;81m  SHELL\n");
-  uputs("\033[38;5;245m  Interact with the H4X command interpreter\n");
-  uputs("\033[0m");
+  uputs("\n" H4X_CYAN "  SHELL\n");
+  uputs(H4X_GRAY "  Interact with the H4X command interpreter\n");
+  uputs(H4X_RESET);
+
   uputs("    echo TEXT       Print text\n");
   uputs("    hello [NAME]    Run the C hello example\n");
   uputs("    welcome         Display the welcome message\n");
@@ -103,19 +107,21 @@ static void help(void) {
   uputs("    help            Display this help page\n");
   uputs("    exit            Leave the current shell\n");
 
-  uputs("\n\033[38;5;141m  EXAMPLES\n");
-  uputs("\033[0m");
+  uputs("\n" H4X_PURPLE "  EXAMPLES\n");
+  uputs(H4X_RESET);
+
   uputs("    ls /\n");
   uputs("    cat /welcome\n");
   uputs("    mkdir notes\n");
   uputs("    cd notes\n");
   uputs("    cd ..\n");
 
-  uputs("\033[38;5;245m");
-  uputs("  -----------------------------------------------\n");
-  uputs("\033[38;5;141m  H4X OS \033[38;5;245m| Use 'help' whenever you need assistance.\n");
-  uputs("\033[0m\n");
+  uputs("\n");
+  uputs(H4X_GRAY "  -----------------------------------------------\n");
+  uputs(H4X_PURPLE "  H4X OS " H4X_GRAY "| Use 'help' whenever you need assistance.\n");
+  uputs(H4X_RESET "\n");
 }
+
 
 
 static void history(void) {
