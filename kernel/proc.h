@@ -11,6 +11,23 @@
 
 enum procstate { P_UNUSED, P_USED, P_SLEEPING, P_RUNNABLE, P_RUNNING, P_ZOMBIE };
 
+struct context{
+  uint64 ra;
+  uint64 sp;
+  uint64 s0;
+  uint64 s1;
+  uint64 s2;
+  uint64 s3;
+  uint64 s4;
+  uint64 s5;
+  uint64 s6;
+  uint64 s7;
+  uint64 s8;
+  uint64 s9;
+  uint64 s10;
+  uint64 s11;
+};
+
 struct proc {
   struct spinlock lock;
   int pid;
@@ -21,6 +38,8 @@ struct proc {
   char name[MAX_NAME];
   char cwd[MAX_PATH];
   struct trapframe *tf;
+  struct context context;
+  uint8 *kstack;
 };
 
 struct uproc {

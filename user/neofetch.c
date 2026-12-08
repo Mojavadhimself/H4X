@@ -9,13 +9,13 @@ int cmd_neofetch(void) {
 
   uputs("\n");
 
-  uputs(X4AGE_PURPLE "       *   *   ****   *   *   *****\n");
-  uputs(X4AGE_PURPLE "       *   *  *    *  *   *     *\n");
-  uputs(X4AGE_PURPLE "        * *   *    *  *   *     *\n");
-  uputs(X4AGE_PURPLE "         *    ******  *****     *\n");
-  uputs(X4AGE_CYAN   "        * *   *    *      *     *\n");
-  uputs(X4AGE_CYAN   "       *   *  *    *      *     *\n");
-  uputs(X4AGE_CYAN   "       *   *  *    *      *   *****\n");
+  uputs(X4AGE_PURPLE "  *   *  *   *   ***   *****  *****  \n");
+  uputs(X4AGE_PURPLE "  *   *  *   *  *   *  *      *      \n");
+  uputs(X4AGE_PURPLE "   * *   *   *  *   *  *      *      \n");
+  uputs(X4AGE_PURPLE "    *    *****  *****  *      ****   \n");
+  uputs(X4AGE_CYAN   "   * *       *  *   *  * ***  *      \n");
+  uputs(X4AGE_CYAN   "  *   *      *  *   *  *   *  *      \n");
+  uputs(X4AGE_CYAN   "  *   *      *  *   *  *****  *****  \n");
 
   uputs("\n");
   uputs(X4AGE_PURPLE "  X4AGE " X4AGE_GRAY "| " X4AGE_CYAN "SYSTEM INFORMATION\n");

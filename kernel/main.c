@@ -16,13 +16,13 @@ static void boot_ok(const char *name) {
 
 static void boot_logo(void) {
   kprintf("\n");
-  kprintf(PURPLE "  *   *  *   *   ***   *   *  *****  *****\n");
-  kprintf(PURPLE "  *   *  *   *  *   *  *   *  *      *\n");
-  kprintf(PURPLE "   * *   *   *  *   *  *   *  *      *\n");
-  kprintf(PURPLE "    *    *****  *****  *****  ****   ****\n");
-  kprintf(CYAN   "   * *       *      *      *  *      *\n");
-  kprintf(CYAN   "  *   *      *      *      *  *      *\n");
-  kprintf(CYAN   "  *   *      *      *      *  *****  *****\n");
+  kprintf(PURPLE "  *   *  *   *   ***   *****   ******\n");
+  kprintf(PURPLE "  *   *  *   *  *   *  *       *      \n");
+  kprintf(PURPLE "   * *   *   *  *   *  *       *      \n");
+  kprintf(PURPLE "    *    *****  *****  *  ***  ****   \n");
+  kprintf(CYAN   "   * *       *  *   *  *    *  *      \n");
+  kprintf(CYAN   "  *   *      *  *   *  *    *  *      \n");
+  kprintf(CYAN   "  *   *      *  *   *  ******  *****\n");
   kprintf(RESET "\n");
 }
 
@@ -33,9 +33,9 @@ void kernel_main(void) {
 
   boot_logo();
 
-  kprintf(CYAN "              X 4 A G E OPERATING SYSTEM\n");
-  kprintf(GRAY "               X FOR AMIRKABIR GENERATIONAL EDUCATION\n");
-  kprintf(GRAY "               Version 0.2.0 | RISC-V 64-bit\n\n");
+  kprintf(CYAN "    X 4 A G E OPERATING SYSTEM\n");
+  kprintf(GRAY "X FOR AMIRKABIR GENERATIONAL EDUCATION\n");
+  kprintf(GRAY "   Version 0.2.0 | RISC-V 64-bit\n\n");
 
   kprintf(PURPLE "  SYSTEM INITIALIZATION\n");
   kprintf(GRAY "  ----------------------------------------\n" RESET);
