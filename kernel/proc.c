@@ -6,23 +6,99 @@
 #include "proc.h"
 #include "defs.h"
 
+#define NWORKERS 2
+
+static void worker_start(void);
+static void worker_exit(void);
+static void worker_A(void);
+static void worker_B(void);
+static int next_worker = 0;
+
 extern void user_main(void);
 extern uint8 user_stack[];
 extern uint8 user_stack_top[];
 
 static struct proc ptable[NPROC];
+static struct spinlock worker_lock;
 static struct spinlock ptable_lock;
 static struct proc *current;
 static int nextpid = 1;
 static struct trapframe shell_tf;
+static struct worker workers[NWORKERS];
+static struct worker *current_worker;
+static struct context scheduler_context;
 
 static void setname(char *dst, const char *src) {
   strncpy(dst, src ? src : "?", MAX_NAME - 1);
   dst[MAX_NAME - 1] = 0;
 }
 
+
+static void worker_init(void) {
+    for (int i = 0; i < NWORKERS; i++) {
+        workers[i].id = i;
+        workers[i].state = P_UNUSED;
+        workers[i].entry = NULL;
+        workers[i].kstack = kalloc();
+
+        if (workers[i].kstack == NULL) {
+            panic("worker_init: kalloc failed");
+        }
+        memset(&workers[i].context, 0,sizeof(workers[i].context));
+
+        uint64 stack_top =(uint64)workers[i].kstack + PAGE_SIZE;
+        stack_top &= ~0xFULL;
+
+        workers[i].context.sp = stack_top;
+        workers[i].context.ra = (uint64)worker_start;
+    }
+    workers[0].entry = worker_A;
+    workers[1].entry = worker_B;
+    workers[0].state = P_RUNNABLE;
+    workers[1].state = P_RUNNABLE;
+}
+
+
+static void worker_start(void) {
+    struct worker *w = current_worker;
+    w->entry();
+    worker_exit();
+}
+
+static void worker_exit(void) {
+    struct worker *w = current_worker;
+    acquire(&worker_lock);
+    w->state = P_ZOMBIE;
+    release(&worker_lock);
+    swtch(&w->context, &scheduler_context);
+    panic("worker_exit: returned");
+}
+
+static void yield(void) {
+    struct worker *w = current_worker;
+    acquire(&worker_lock);
+    w->state = P_RUNNABLE;
+    release(&worker_lock);
+    swtch(&w->context, &scheduler_context);
+}
+
+static void worker_A(void) {
+    for (;;) {
+        kprintf("WORKER A\n");
+        yield();
+    }
+}
+
+static void worker_B(void) {
+    for (;;) {
+        kprintf("WORKER B\n");
+        yield();
+    }
+}
+
 void procinit(void) {
   initlock(&ptable_lock, "ptable");
+  initlock(&worker_lock, "worker");
   current = NULL;
   nextpid = 1;
   for (int i = 0; i < NPROC; i++) {
@@ -50,6 +126,8 @@ void procinit(void) {
   shell_tf.sepc = (uint64)user_main;
   shell_tf.sstatus = 0;
   current = sh;
+
+  worker_init();
 }
 
 struct proc *myproc(void) {
@@ -234,15 +312,23 @@ int proc_snapshot(struct uproc *dst, int max) {
 
 
 void scheduler(void) {
-  for (;;) {
-    acquire(&ptable_lock);
-    for (int i = 0; i < NPROC; i++) {
-      if (ptable[i].state == P_RUNNABLE) {
-        ptable[i].state = P_RUNNING;
-        current = &ptable[i];
-      }
+    for (;;) {
+        struct worker *w = NULL;
+        acquire(&worker_lock);
+        current_worker = NULL;
+        for (int i = 0; i < NWORKERS; i++) {
+            int index = (next_worker + i) % NWORKERS;
+            if (workers[index].state == P_RUNNABLE) {
+                workers[index].state = P_RUNNING;
+                w = &workers[index];
+                current_worker = w;
+                next_worker = (index + 1) % NWORKERS;
+                break;
+            }
+        }
+        release(&worker_lock);
+        if (w != NULL) {
+          swtch(&scheduler_context, &w->context);
+        }
     }
-    release(&ptable_lock);
-    asm volatile("wfi");
-  }
 }

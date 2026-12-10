@@ -12,6 +12,7 @@
 
 void kinit(void);
 void *kalloc(void);
+void scheduler(void);
 void kfree(void *p);
 void kvminit(void);
 int copyin(void *dst, uint64 src, int len);

@@ -2,6 +2,7 @@
 #include "types.h"
 #include "defs.h"
 #include "proc.h"
+#include "riscv.h"
 
 #define RESET   "\033[0m"
 #define PURPLE  "\033[38;5;141m"
@@ -16,13 +17,13 @@ static void boot_ok(const char *name) {
 
 static void boot_logo(void) {
   kprintf("\n");
-  kprintf(PURPLE "  *   *  *   *   ***   *****   ******\n");
+  kprintf(PURPLE "  *   *  *   *   ***   *****   ****** \n");
   kprintf(PURPLE "  *   *  *   *  *   *  *       *      \n");
   kprintf(PURPLE "   * *   *   *  *   *  *       *      \n");
   kprintf(PURPLE "    *    *****  *****  *  ***  ****   \n");
   kprintf(CYAN   "   * *       *  *   *  *    *  *      \n");
   kprintf(CYAN   "  *   *      *  *   *  *    *  *      \n");
-  kprintf(CYAN   "  *   *      *  *   *  ******  *****\n");
+  kprintf(CYAN   "  *   *      *  *   *  ******  *****  \n");
   kprintf(RESET "\n");
 }
 
@@ -75,9 +76,11 @@ void kernel_main(void) {
   kprintf(WHITE "  Shell PID: " RESET "%d\n", myproc()->pid);
 
   kprintf("\n");
-  kprintf(CYAN "  Entering X4AGE user space...\n" RESET);
+  kprintf(CYAN "  Starting kernel scheduler...\n" RESET);
   kprintf("\n");
 
-  enter_user(myproc()->tf);
-  panic("enter_user returned");
+  intr_off();
+  scheduler();
+
+  panic("scheduler returned");
 }

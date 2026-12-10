@@ -28,6 +28,8 @@ struct context{
   uint64 s11;
 };
 
+void swtch(struct context *old, struct context *new);
+
 struct proc {
   struct spinlock lock;
   int pid;
@@ -48,6 +50,14 @@ struct uproc {
   int parent_pid;
   int exit_status;
   char name[MAX_NAME];
+};
+
+struct worker{
+  int id;
+  enum procstate state;
+  uint8 *kstack;
+  struct context context;
+  void (*entry)(void);
 };
 
 void procinit(void);

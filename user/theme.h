@@ -4,8 +4,8 @@
 
 /* X4AGE identity */
 #define X4AGE_NAME       "X4AGE"
-#define X4AGE_VERSION    "0.2.0"
-#define X4AGE_TAGLINE    "BEYOND THE ORDINARY"
+#define X4AGE_VERSION    "1.2.0"
+#define X4AGE_TAGLINE    "AMIRKABIR GENERATIONAL EDUCATION OPERATING SYSTEM"
 #define X4AGE_ARCH       "RISC-V 64-bit"
 
 /* ANSI colors */
