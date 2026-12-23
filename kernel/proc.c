@@ -12,7 +12,10 @@ static void worker_start(void);
 static void worker_exit(void);
 static void worker_A(void);
 static void worker_B(void);
+static void worker_C(void);
+static void worker_test(void);
 static int next_worker = 0;
+static int reuse_test_done = 0;
 
 extern void user_main(void);
 extern uint8 user_stack[];
@@ -23,6 +26,7 @@ static struct spinlock worker_lock;
 static struct spinlock ptable_lock;
 static struct proc *current;
 static int nextpid = 1;
+static int worker_create(void (*entry)(void));
 static struct trapframe shell_tf;
 static struct worker workers[NWORKERS];
 static struct worker *current_worker;
@@ -39,23 +43,41 @@ static void worker_init(void) {
         workers[i].id = i;
         workers[i].state = P_UNUSED;
         workers[i].entry = NULL;
-        workers[i].kstack = kalloc();
-
-        if (workers[i].kstack == NULL) {
-            panic("worker_init: kalloc failed");
-        }
+        workers[i].kstack = NULL;
         memset(&workers[i].context, 0,sizeof(workers[i].context));
-
-        uint64 stack_top =(uint64)workers[i].kstack + PAGE_SIZE;
-        stack_top &= ~0xFULL;
-
-        workers[i].context.sp = stack_top;
-        workers[i].context.ra = (uint64)worker_start;
     }
-    workers[0].entry = worker_A;
-    workers[1].entry = worker_B;
-    workers[0].state = P_RUNNABLE;
-    workers[1].state = P_RUNNABLE;
+}
+
+static int worker_create(void (*entry)(void)) {
+    if (entry == NULL) return -1;
+    struct worker *w = NULL;
+    acquire(&worker_lock);
+    for (int i = 0; i < NWORKERS; i++) {
+        if (workers[i].state == P_UNUSED) {
+            w = &workers[i];
+            w->state = P_USED;
+            break;
+        }
+    }
+    release(&worker_lock);
+    if (w == NULL) return -1;
+    uint8 *stack = kalloc();
+    if (stack == NULL) {
+        acquire(&worker_lock);
+        w->state = P_UNUSED;
+        release(&worker_lock);
+        return -1;
+    }
+    uint64 stack_top = ((uint64)stack + PAGE_SIZE) & ~0xFULL;
+    acquire(&worker_lock);
+    memset(&w->context, 0, sizeof(w->context));
+    w->kstack = stack;
+    w->entry = entry;
+    w->context.sp = stack_top;
+    w->context.ra = (uint64)worker_start;
+    w->state = P_RUNNABLE;
+    release(&worker_lock);
+    return w->id;
 }
 
 
@@ -83,15 +105,24 @@ static void yield(void) {
 }
 
 static void worker_A(void) {
-    for (;;) {
+    for (int i=0; i<5; i++) {
         kprintf("WORKER A\n");
         yield();
     }
+    kprintf("Worker A Finished\n");
 }
 
 static void worker_B(void) {
     for (;;) {
         kprintf("WORKER B\n");
+        yield();
+    }
+    kprintf("Worker B Finished\n");
+}
+
+static void worker_C(void) {
+    for (int i = 0; i < 3; i++) {
+        kprintf("WORKER C\n");
         yield();
     }
 }
@@ -105,15 +136,12 @@ void procinit(void) {
     ptable[i].state = P_UNUSED;
     initlock(&ptable[i].lock, "proc");
   }
-
-
   struct proc *initp = &ptable[0];
   initp->pid = nextpid++;
   initp->parent_pid = 0;
   initp->state = P_SLEEPING;
   setname(initp->name, "init");
   strcpy(initp->cwd, "/");
-
   struct proc *sh = &ptable[1];
   sh->pid = nextpid++;
   sh->parent_pid = initp->pid;
@@ -126,8 +154,16 @@ void procinit(void) {
   shell_tf.sepc = (uint64)user_main;
   shell_tf.sstatus = 0;
   current = sh;
-
   worker_init();
+  worker_create(worker_A);
+  worker_create(worker_B);
+
+  int result = worker_create(worker_C);
+  if (result == -1) {
+      kprintf("WORKER C CREATION FAILED: OK\n");
+  } else {
+      kprintf("WORKER C CREATION: UNEXPECTED SUCCESS\n");
+  }
 }
 
 struct proc *myproc(void) {
@@ -327,8 +363,18 @@ void scheduler(void) {
             }
         }
         release(&worker_lock);
-        if (w != NULL) {
-          swtch(&scheduler_context, &w->context);
+        if (w == NULL) {
+            continue;
         }
+        swtch(&scheduler_context, &w->context);
+        acquire(&worker_lock);
+        if (w->state == P_ZOMBIE) {
+            kfree(w->kstack);
+            w->kstack = NULL;
+            w->entry = NULL;
+            memset(&w->context, 0, sizeof(w->context));
+            w->state = P_UNUSED;
+        }
+        release(&worker_lock);
     }
 }
